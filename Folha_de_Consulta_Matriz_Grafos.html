@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Folha de Consulta</title>
+<style>
+@page{size:A4;margin:5mm}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#111}
+body{font:8pt/1.24 Calibri,"Segoe UI",Arial,sans-serif}
+.page{width:200mm;height:287mm;overflow:hidden;columns:2;column-gap:4mm;column-fill:auto;column-rule:0.4pt solid #bbb;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+h1{column-span:all;font:700 10pt Calibri,Arial,sans-serif;margin:0 0 1.2mm;padding:.7mm 2mm;background:#1f5f9e;color:#fff;border-radius:2px}
+h2{font:700 9pt Calibri,Arial,sans-serif;margin:1.5mm 0 .5mm;color:#1f5f9e;border-bottom:.6pt solid #1f5f9e;break-after:avoid}
+p{margin:.4mm 0}
+ul,ol{margin:.3mm 0;padding-left:3.4mm}
+li{margin:.1mm 0}
+.m,code{font-family:Consolas,"Courier New",monospace;font-size:7.5pt}
+.f{font-family:Consolas,monospace;font-size:7.8pt;background:#e8f0fa;padding:.4mm 1.4mm;border-radius:2px;margin:.5mm 0;display:block}
+.blk{break-inside:auto}
+table,.row,.f,.eq,li,p,h3{break-inside:avoid}
+.warn{background:#fff3e0;border-left:1.6pt solid #c06a10;padding:.5mm 1.4mm;margin:.8mm 0;break-inside:avoid}
+.trap{background:#fdecec;border-left:1.6pt solid #b3261e;padding:.5mm 1.4mm;margin:.8mm 0;break-inside:avoid}
+.trap h3,.warn h3,.prov h3{margin:0 0 .3mm;font:700 8.6pt Calibri,Arial,sans-serif;color:#b3261e}
+.prov{background:#eaf5ec;border-left:1.6pt solid #22743d;padding:.5mm 1.4mm;margin:.8mm 0;break-inside:avoid}
+.prov h3{color:#22743d}
+table{border-collapse:collapse;width:100%;font-size:7.6pt}
+td,th{border:.4pt solid #bbb;padding:.25mm .9mm;vertical-align:top;text-align:left}
+th{background:#f0f3f7}
+.mx{display:inline-grid;grid-template-columns:repeat(var(--c),auto);column-gap:2mm;padding:0 1.3mm;position:relative;font-family:Consolas,monospace;font-size:7.5pt;vertical-align:middle;text-align:right;line-height:1.12}
+.mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:1.1mm;border:.8pt solid #111}
+.mx::before{left:0;border-right:0}.mx::after{right:0;border-left:0}
+.eq{display:block;line-height:2.1;margin:.3mm 0;font-family:Consolas,monospace;font-size:7.5pt}
+table.lm{width:auto;font-family:Consolas,monospace;font-size:7.4pt}
+table.lm td,table.lm th{border:0;padding:0 .9mm;text-align:center}
+table.lm th{background:none;color:#1f5f9e}
+table.lm tr th:first-child{border-right:.8pt solid #111}
+.row{display:flex;gap:2mm;align-items:center;flex-wrap:wrap}
+svg.g .e{stroke:#1f5f9e;stroke-width:1.6;fill:none}
+svg.g .ah{fill:#1f5f9e}
+svg.g circle{fill:#eef3f8;stroke:#1f5f9e;stroke-width:1.4}
+svg.g text{font:600 10px Arial;text-anchor:middle;dominant-baseline:central;fill:#111}
+svg.g text.w{fill:#c06a10;font-size:11px}
+.cap{font-size:6.6pt;color:#555;text-align:center}
+b{font-weight:700}
+</style></head><body>
+
+<!-- ======================= FRENTE: MATRIZES ======================= -->
+<div class="page">
+<h1>FRENTE · MATRIZES E DETERMINANTES</h1>
+
+<div class="blk"><h2>Notação</h2>
+<p><b>A<sub>m×n</sub></b>: m = linhas, n = colunas (<b>linha sempre primeiro</b>). m×n = dimensão/ordem. “Matriz de ordem 3” = 3×3. <b>a<sub>ij</sub></b> = linha i, coluna j (a<sub>23</sub> = linha 2, coluna 3). Diagonal principal: i = j. Diagonal secundária: i + j = n + 1.</p>
+<p><b>Lei de formação:</b> troque i,j pela posição. M<sub>3×2</sub>, a<sub>ij</sub>=2i+3j → a11=5, a12=8, a21=7, a22=10, a31=9, a32=12</p>
+<div class="eq">M=<span class="mx" data-m="5,8;7,10;9,12"></span> Mᵗ=<span class="mx" data-m="5,7,9;8,10,12"></span>
+&nbsp; a<sub>ij</sub>=i−2j (3×2): <span class="mx" data-m="-1,-3;0,-2;1,-1"></span></div>
+<p><b>Com condição:</b> verifique a condição em <b>cada</b> posição.</p>
+<div class="eq">b<sub>ij</sub>= i+j se i=j; i·j se i≠j → <span class="mx" data-m="2,2;2,4"></span> &nbsp; a<sub>ij</sub>= 2i−j se i≥j; 0 se i&lt;j → <span class="mx" data-m="1,0,0;3,2,0;5,4,3"></span> (triang. inferior)</div>
+<p>a<sub>ij</sub> = 1 se i=j, 0 se i≠j → identidade. a<sub>ij</sub> = a<sub>ji</sub> para todo i,j → simétrica.</p></div>
+
+<div class="blk"><h2>Tipos</h2>
+<table>
+<tr><td><b>Quadrada</b></td><td>m = n</td><td><b>Nula</b></td><td>todos 0</td></tr>
+<tr><td><b>Linha</b></td><td>1×n</td><td><b>Coluna</b></td><td>m×1</td></tr>
+<tr><td><b>Oposta −A</b></td><td colspan="3">troca o sinal de todos: A + (−A) = nula</td></tr>
+<tr><td><b>Identidade Iₙ</b></td><td colspan="3">quadrada, diagonal principal = 1, resto 0. A·I = I·A = A</td></tr>
+<tr><td><b>Triangular</b></td><td colspan="3">quadrada; superior: zeros <b>abaixo</b> da diagonal · inferior: zeros <b>acima</b></td></tr>
+<tr><td><b>Transposta Aᵗ</b></td><td colspan="3">linha vira coluna: (Aᵗ)<sub>ij</sub> = a<sub>ji</sub>; A<sub>m×n</sub> → Aᵗ<sub>n×m</sub>; a diagonal principal não muda</td></tr>
+<tr><td><b>Simétrica</b></td><td colspan="3">A = Aᵗ (espelho na diagonal) → adjacência de grafo não dirigido</td></tr>
+</table></div>
+
+<div class="blk"><h2>Soma, subtração, constante, igualdade</h2>
+<ul>
+<li><b>A ± B</b>: só com <b>mesma dimensão</b>; posição a posição. A+B = B+A.</li>
+<li><b>k·A</b>: multiplica <b>todos</b> os elementos por k. k(A+B) = kA + kB.</li>
+<li><b>Igualdade</b>: cada posição igual → uma equação por posição. <span class="m">[x+1 3; 2y z−4] = [5 3; 8 1] → x=4, y=4, z=5</span></li>
+<li><b>Equação matricial</b>: resolva como número. 2X + A = B → X = (B − A)/2.<br><span class="m">A=[1 2;3 4], B=[5 0;1 8] → B−A=[4 −2;−2 4] → X=[2 −1;−1 2]</span></li>
+<li><b>A − 2Bᵗ</b> (Lista 6): 1º transpõe B, 2º ×2, 3º subtrai.</li>
+</ul>
+<div class="eq">A=<span class="mx" data-m="1,2;3,4;5,6"></span> B=<span class="mx" data-m="-1,3,2;2,0,1"></span> → 2Bᵗ=<span class="mx" data-m="-2,4;6,0;4,2"></span> → A−2Bᵗ=<span class="mx" data-m="3,-2;-3,4;1,4"></span></div>
+</div>
+
+<div class="blk"><h2>Multiplicação A·B</h2>
+<span class="f">A(m×<b>n</b>) · B(<b>n</b>×p) = C(m×p) → colunas de A = linhas de B</span>
+<p><b>c<sub>ij</sub> = linha i de A · coluna j de B</b> (multiplica par a par e soma). Desenhe C vazia m×p e preencha casa por casa.</p>
+<table><tr><th>A</th><th>B</th><th>A·B</th><th>A</th><th>B</th><th>A·B</th></tr>
+<tr><td>2×3</td><td>3×2</td><td>2×2</td><td>3×2</td><td>2×3</td><td>3×3</td></tr>
+<tr><td>1×3</td><td>3×1</td><td>1×1</td><td>3×1</td><td>1×3</td><td>3×3</td></tr>
+<tr><td>2×2</td><td>2×3</td><td>2×3</td><td>2×3</td><td>2×3</td><td><b>✗ não existe</b></td></tr></table>
+<div class="eq">A=<span class="mx" data-m="1,0;2,1"></span> B=<span class="mx" data-m="2,1;0,1"></span> A·B=<span class="mx" data-m="2,1;4,3"></span> B·A=<span class="mx" data-m="4,1;2,1"></span> <b>AB ≠ BA</b></div>
+<p class="m">c11=1·2+0·0=2 · c12=1·1+0·1=1 · c21=2·2+1·0=4 · c22=2·1+1·1=3</p>
+<div class="eq"><span class="mx" data-m="-1,3,2;2,0,1"></span>·<span class="mx" data-m="1,1,0;1,1,2;2,0,1"></span>=<span class="mx" data-m="6,2,8;4,2,1"></span> c11=(−1)1+3·1+2·2=6 · c13=0+6+2=8</div>
+<p><b>Só um elemento</b> (“calcule c<sub>21</sub>”): só a linha 2 de A pela coluna 1 de B. A=[1 2 3;0 1 4], B=[2 1;0 3;1 1] → c21 = 0·2+1·0+4·1 = <b>4</b> (A·B = [5 10;4 7])</p>
+<p><b>Aᵗ·A</b> (Lista 2): elemento (i,j) = <b>coluna i · coluna j</b> de A (resultado simétrico).</p>
+<div class="eq">A=<span class="mx" data-m="2,3,2,1;1,4,3,2"></span> AᵗA=<span class="mx" data-m="5,10,7,4;10,25,18,11;7,18,13,8;4,11,8,5"></span> ex.: (1,2)=2·3+1·4=10</div>
+<p><b>A·Aᵗ</b>: elemento (i,j) = <b>linha i · linha j</b> de A. A=[2 3;1 5] → A·Aᵗ=[13 17;17 26]</p>
+</div>
+
+<div class="blk"><h2>Propriedades da transposta e do produto</h2>
+<p>(Aᵗ)ᵗ = A · (A+B)ᵗ = Aᵗ+Bᵗ · (kA)ᵗ = kAᵗ · <b>(A·B)ᵗ = Bᵗ·Aᵗ</b> (inverte a ordem!) · A(BC) = (AB)C · A(B+C) = AB+AC · A·B pode dar nula com A e B não nulas.</p></div>
+
+<div class="blk"><h2>Determinante (só matriz quadrada)</h2>
+<p><b>1×1:</b> det[a] = a. &nbsp; <b>2×2:</b> principal − secundária</p>
+<span class="f">det[a b; c d] = a·d − b·c</span>
+<p class="m">det[3 −1;−5 2] = 6 − (−1)(−5) = 6 − 5 = 1 · det[5 2;3 4] = 20−6 = 14 · det[−2 3;4 −1] = 2−12 = −10</p>
+<p><b>3×3 – Sarrus:</b> ① repete as 2 primeiras colunas à direita ② 3 diagonais ↘ e 3 ↗ ③ <b>det = Σ↘ − Σ↗</b> (“direita menos esquerda”)</p>
+<div class="row">
+<table class="lm"><tr><td>a</td><td>b</td><td>c</td><td style="border-left:.8pt solid #111">a</td><td>b</td></tr><tr><td>d</td><td>e</td><td>f</td><td style="border-left:.8pt solid #111">d</td><td>e</td></tr><tr><td>g</td><td>h</td><td>i</td><td style="border-left:.8pt solid #111">g</td><td>h</td></tr></table>
+<span class="m">↘ aei + bfg + cdh<br>↗ ceg + afh + bdi<br>det = (aei+bfg+cdh) − (ceg+afh+bdi)</span></div>
+<p><b>Ex.:</b> [2 1 3; 0 −1 4; 1 2 1] → ↘ (−2)+4+0 = 2 · ↗ (−3)+16+0 = 13 · <b>det = 2 − 13 = −11</b></p>
+<p><b>Ex. com negativos:</b> [1 −2 3; 2 0 −1; −1 4 2] → ↘ 0 + (−2)(−1)(−1) + 3·2·4 = 0−2+24 = 22 · ↗ 3·0·(−1) + 1·(−1)·4 + (−2)·2·2 = 0−4−8 = −12 · <b>det = 22 − (−12) = 34</b></p>
+<p><b>Lista 8:</b> [1 2 3; 1 1 0; 2 4 6] → 18 − 18 = 0 · <b>Lista 3:</b> det(A·Aᵗ) = 13·26 − 17·17 = 338 − 289 = <b>49</b> · det(2B): 2B=[2 2 4;6 2 0;10 6 8] → (32+0+144) − (80+0+96) = <b>0</b></p>
+<p><b>Com incógnita:</b> det[x 2;3 x]=10 → x²−6=10 → x=±4 · det[2 x;3 4]=2 → 8−3x=2 → x=2</p>
+</div>
+
+<div class="warn"><h3 style="color:#c06a10">Propriedades do det (atalhos para conferir)</h3>
+Fila (linha/coluna) de zeros ou duas filas iguais/proporcionais → <b>det = 0</b> · Triangular ou diagonal → det = <b>produto da diagonal</b> ([2 1 5;0 3 −1;0 0 4] → 2·3·4 = 24) · Trocar 2 linhas → <b>troca o sinal</b> · det(Aᵗ)=det(A) · det(A·B)=det(A)·det(B) · <b>det(k·A) = kⁿ·det(A)</b> (2×2 → k², 3×3 → k³) · det(Iₙ)=1 · det ≠ 0 ⇔ A tem inversa</div>
+
+<div class="trap"><h3>PEGADINHAS DE MATRIZ</h3>
+<ul>
+<li>m×n: <b>linha × coluna</b>. Transposta troca: 3×2 vira 2×3.</li>
+<li>Produto: confira <b>colunas de A = linhas de B</b>. Se não bater, responda “não existe” e justifique.</li>
+<li><b>AB ≠ BA</b> (em geral). Não troque a ordem pedida.</li>
+<li>Soma/subtração com dimensões diferentes → não existe.</li>
+<li><b>det só de matriz quadrada</b>; det de 2×3 não existe.</li>
+<li>det(2A) <b>≠</b> 2·det(A): 2×2 → 4·det, 3×3 → 8·det.</li>
+<li>2×2: “− b·c” com b e c negativos: −(−1)(−5) = −5.</li>
+<li>Sarrus: subtraia a <b>soma inteira</b> do ↗. Se Σ↗ for negativa, vira soma: 22 − (−12) = 34.</li>
+<li>(A·B)ᵗ = Bᵗ·Aᵗ, <b>não</b> Aᵗ·Bᵗ.</li>
+<li>A − 2Bᵗ: transpõe <b>antes</b> de subtrair (a dimensão tem que bater).</li>
+<li>Identidade e triangular só existem para matriz quadrada.</li>
+<li>Na calculadora, coloque negativos entre parênteses: (−2)·(−1)·(−1) = −2.</li>
+</ul></div>
+
+<div class="prov"><h3>PROVÁVEL NA PROVA (pelo estilo das listas)</h3>
+<ol>
+<li>Montar matriz pela lei de formação (com ou sem condição) e dar a transposta.</li>
+<li>A×B e B×A (mostrar que são diferentes); produto 2×3 · 3×3.</li>
+<li>Aᵗ·A ou A·Aᵗ e depois o det disso.</li>
+<li>Expressão: A − 2Bᵗ, 3A + B, achar x, y, z por igualdade.</li>
+<li>det 2×2, det 3×3 por Sarrus, det(k·B), det com incógnita.</li>
+</ol>
+<p><b>Ordem de trabalho:</b> 1) escreva as dimensões; 2) transpostas e constantes primeiro; 3) produto; 4) soma/subtração; 5) det por último.</p></div>
+
+<div class="blk"><h2>Questão-modelo resolvida (tudo junto)</h2>
+<p><b>A<sub>2×2</sub>: a<sub>ij</sub> = i+j e B<sub>2×2</sub>: b<sub>ij</sub> = 2i−j. Calcule Bᵗ, A·B e det(A·B).</b></p>
+<div class="eq">A=<span class="mx" data-m="2,3;3,4"></span> B=<span class="mx" data-m="1,0;3,2"></span> Bᵗ=<span class="mx" data-m="1,3;0,2"></span> A·B=<span class="mx" data-m="11,6;15,8"></span></div>
+<p class="m">A·B: c11=2·1+3·3=11 · c12=2·0+3·2=6 · c21=3·1+4·3=15 · c22=3·0+4·2=8<br>det(A·B) = 11·8 − 6·15 = 88 − 90 = <b>−2</b> · confere: det A·det B = (−1)·(2) = −2 ✓</p></div>
+
+<div class="blk"><h2>Mais exemplos rápidos</h2>
+<div class="eq">a<sub>ij</sub>=i·j (3×3) → <span class="mx" data-m="1,2,3;2,4,6;3,6,9"></span> simétrica; linhas proporcionais → det = 0</div>
+<div class="eq">a<sub>ij</sub>=(−1)<sup>i+j</sup> → <span class="mx" data-m="1,-1;-1,1"></span> (i+j par → +1; ímpar → −1)</div>
+<div class="eq">3×3 · 3×1 = 3×1: <span class="mx" data-m="1,2,0;0,1,3;2,0,1"></span>·<span class="mx" data-m="1;2;3"></span>=<span class="mx" data-m="5;11;5"></span> (1+4+0 · 0+2+9 · 2+0+3)</div>
+<p><b>Conferência final:</b> dimensão do resultado certa? sinais dos negativos? no Sarrus, 3 produtos de cada lado? det de A·B = det A · det B?</p></div>
+
+<div class="blk"><h2>Outras variações que podem cair</h2>
+<ul>
+<li><b>3A + B</b> com A=[1 −2;3 0], B=[4 1;−1 5] → 3A=[3 −6;9 0] → 3A+B = <b>[7 −5;8 5]</b></li>
+<li><b>A − 2I</b> com A=[3 1;4 5] → só a diagonal muda: [1 1;4 3] → det = 3 − 4 = −1</li>
+<li><b>Simétrica com incógnita:</b> [1 x+1;3 2] = sua transposta → x+1 = 3 → x = 2</li>
+<li><b>det 3×3 com x:</b> det[x 0 1;2 1 0;0 3 1] = 10 → ↘ x+0+6, ↗ 0+0+0 → x+6 = 10 → x = 4</li>
+<li><b>Existe o produto?</b> A<sub>3×2</sub>·B<sub>2×4</sub> sim (3×4) · B<sub>2×4</sub>·A<sub>3×2</sub> não (4≠3) · A·Aᵗ e Aᵗ·A <b>sempre</b> existem (e dão simétricas)</li>
+<li><b>Quantos elementos?</b> m×n → m·n elementos (3×4 tem 12)</li>
+</ul></div>
+
+<div class="blk"><h2>Como apresentar a resposta</h2>
+<p>Escreva a dimensão antes (“A<sub>2×3</sub>·B<sub>3×3</sub> = C<sub>2×3</sub>”), mostre pelo menos uma conta de cada elemento (c11 = …), no Sarrus escreva as 3 parcelas de cada lado e só depois subtraia, e destaque a resposta final. Se algo não existe, diga por quê.</p></div>
+
+<div class="blk"><h2>Imagens (aplicação vista em aula)</h2>
+<p>Imagem cinza = matriz de pixels (0 preto, 255 branco). +k clareia · −k escurece · 255 − A = negativo · Aᵗ espelha na diagonal (parte de girar 90°) · k·A muda o contraste.</p></div>
+</div>
+
+<!-- ======================= VERSO: GRAFOS ======================= -->
+<div class="page">
+<h1>VERSO · TEORIA DOS GRAFOS</h1>
+
+<div class="blk"><h2>Definições</h2>
+<p><b>Grafo</b>: vértices (nós = objetos) + arestas (ligações = relações). <b>G = (N, L)</b>; ponderado <b>G = (N, L, W)</b>. Ex.: redes sociais, computadores, transporte, links.</p>
+<p><b>Euler (1736, 7 pontes de Königsberg):</b> regiões = vértices, pontes = arestas. Percorrer todas as arestas 1 vez só é possível se <b>todos os graus são pares</b> ou se <b>exatamente 2</b> são ímpares. Königsberg: 3,3,3,5 (4 ímpares) → impossível. Graus 2,3,3,2 → possível.</p></div>
+
+<div class="blk"><h2>Dirigido × não dirigido</h2>
+<table>
+<tr><th></th><th>Dirigido (dígrafo)</th><th>Não dirigido</th></tr>
+<tr><td>aresta</td><td>seta (v1,v2): sai de v1, vai p/ v2. Admite laço</td><td>linha {v1,v2}={v2,v1}. Sem laço</td></tr>
+<tr><td>adjac.</td><td>(v1,v2) ⇒ <b>v2 é adjacente a v1</b></td><td>simétrica</td></tr>
+<tr><td>grau</td><td>k<sub>in</sub> = entram, k<sub>out</sub> = saem, <b>k = k<sub>in</sub>+k<sub>out</sub></b></td><td>k = nº de arestas no vértice</td></tr>
+<tr><td>matriz adj.</td><td>não simétrica · <b>linha = k<sub>out</sub></b> · <b>coluna = k<sub>in</sub></b></td><td>simétrica, diagonal 0, soma da linha = k</td></tr>
+<tr><td>máx. arestas</td><td>n(n−1)</td><td>n(n−1)/2</td></tr>
+</table>
+<p>Como reconhecer: “pares <b>ordenados</b>”, “de maneira ordenada”, parênteses (v1,v2), setas → <b>dirigido</b>. Chaves {v1,v2} → <b>não dirigido</b>. Tem W/pesos → <b>ponderado</b>. Matriz simétrica → não dirigido; não simétrica ou diagonal ≠ 0 (laço) → dirigido.</p></div>
+
+<div class="blk"><h2>Caminho, comprimento, ciclo</h2>
+<ul>
+<li><b>Caminho</b> c(v1,v2,v3): sequência de vértices ligados (no dirigido, <b>seguindo as setas</b>).</li>
+<li><b>Comprimento</b> = nº de <b>arestas</b> = nº de vértices − 1: c(v1,v2,v3,v4) = 3.</li>
+<li><b>Ciclo</b>: caminho que volta ao vértice inicial, sem repetir aresta (ex. c(v1,v2,v3,v1), comprimento 3; alguns autores exigem ≥ 3 vértices). Tem ciclo → <b>cíclico</b>; nenhum → <b>acíclico</b>.</li>
+</ul></div>
+
+<div class="blk"><h2>Conectividade</h2>
+<p><b>Não dirigido:</b> <b>conexo</b> = caminho entre todo par · <b>desconexo</b> = algum par sem caminho (ex. vértice isolado).</p>
+<table>
+<tr><td><b>Fortemente conexo</b></td><td>todo par: ida <b>E</b> volta (ex.: um ciclo passando por todos)</td></tr>
+<tr><td><b>Conexo</b></td><td>todo par: ida <b>OU</b> volta</td></tr>
+<tr><td><b>Fracamente conexo</b></td><td>ligado se ignorar as setas, mas algum par não tem nem ida nem volta</td></tr>
+</table>
+<div class="row" style="justify-content:space-around">
+<div><svg class="g" data-g="forte" viewBox="0 0 200 150" width="74"></svg><div class="cap">forte</div></div>
+<div><svg class="g" data-g="conexo" viewBox="0 0 200 150" width="74"></svg><div class="cap">conexo</div></div>
+<div><svg class="g" data-g="fraco" viewBox="0 0 200 150" width="74"></svg><div class="cap">fraco (v1↔v3 ✗)</div></div>
+</div>
+<p><b>Truque:</b> vértice onde <b>nada chega</b> (k<sub>in</sub>=0) ou <b>nada sai</b> (k<sub>out</sub>=0) → não é fortemente conexo. Dois vértices “fonte” (só saem) ou dois “sumidouros” (só chegam) → fracamente conexo.</p></div>
+
+<div class="blk"><h2>Representações</h2>
+<p><b>Lista F, T, W</b>: F = “from”, T = “to”, W = pesos. Leia <b>em colunas</b>: aresta k = F[k] → T[k], peso W[k].</p>
+<p class="m">F={v1,v2,v3,v4} T={v2,v3,v4,v2} → v1→v2, v2→v3, v3→v4, v4→v2</p>
+<p><b>Matriz de adjacência (n×n)</b>: a<sub>ij</sub> = 1 se existe aresta vi → vj, senão 0. Ponderado: coloca o <b>peso</b>. Não dirigido: marque (i,j) <b>e</b> (j,i). Vértice isolado = linha e coluna de zeros.</p></div>
+
+<div class="blk"><h2>Lendo tudo da matriz de adjacência</h2>
+<p><b>Não dirigido:</b> L = (soma de todos os 1) ÷ 2 · grau = soma da linha. <b>Dirigido:</b> L = soma de todos os 1 · k<sub>out</sub> = soma da linha · k<sub>in</sub> = soma da coluna.</p>
+<div class="row"><table class="lm" data-r="v1,v2,v3,v4" data-c="v1,v2,v3,v4" data-m="0,1,1,0;0,0,1,0;1,0,0,0;0,0,1,0"></table>
+<span>Não simétrica → dirigido: v1→v2, v1→v3, v2→v3, v3→v1, v4→v3. L = 5.</span></div>
+<table><tr><th></th><th>v1</th><th>v2</th><th>v3</th><th>v4</th></tr>
+<tr><td>k<sub>in</sub> (coluna)</td><td>1</td><td>1</td><td>3</td><td>0</td></tr>
+<tr><td>k<sub>out</sub> (linha)</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>k</td><td>3</td><td>2</td><td>4</td><td>1</td></tr></table>
+<p>⟨k⟩ = 10/4 = 2,5 · ciclos c(v1,v3,v1) e c(v1,v2,v3,v1) · nada chega em v4 → <b>conexo</b>, não forte.</p></div>
+
+<div class="blk"><h2>Matriz de incidência M (n×m) e operações</h2>
+<p>Linhas = vértices (empresas, perfis); colunas = itens (produtos, perfis seguidos). 1 = vértice tem/segue o item. Não é quadrada. Grafo: setas vértice → item.</p>
+<span class="f">S = M·Mᵗ (n×n) → SIMILARIDADE entre linhas</span>
+<span class="f">C = Mᵗ·M (m×m) → COOCORRÊNCIA entre colunas</span>
+<ul>
+<li><b>S(i,j) = linha i · linha j</b> = itens em comum. Diagonal = nº de itens do vértice (soma da linha).</li>
+<li><b>C(i,j) = coluna i · coluna j</b> = nº de vértices com os 2 itens. Diagonal = ocorrência do item (soma da coluna).</li>
+<li>S e C são simétricas. Grafo: liga i–j se valor fora da diagonal &gt; 0 (não dirigido; valor = peso; diagonal não vira laço).</li>
+</ul>
+<div class="row">
+<span>G=</span><table class="lm" data-r="v1,v2,v3" data-c="a,b,c,d" data-m="0,1,1,0;0,0,1,1;1,1,0,1"></table>
+<span>S=</span><table class="lm" data-r="v1,v2,v3" data-c="v1,v2,v3" data-m="2,1,1;1,2,1;1,1,3"></table>
+<span>C=</span><table class="lm" data-r="a,b,c,d" data-c="a,b,c,d" data-m="1,1,0,1;1,2,1,1;0,1,2,1;1,1,1,2"></table>
+</div>
+<p>Leitura: S(v1,v3)=1 → v1 e v3 têm 1 produto em comum (b). C(b,d)=1 → só 1 empresa (v3) oferece b e d. C(a,c)=0 → sem aresta a–c. (Gabarito PDF mostra diag. de S = 2,1,1; a conta dá 2,2,3.)</p>
+</div>
+
+<div class="blk"><h2>Métricas topológicas</h2>
+<table>
+<tr><td><b>Grau médio</b></td><td class="m">⟨k⟩ = Σk<sub>i</sub> / n</td><td>“em média os vértices se conectam ⟨k⟩ vezes”</td></tr>
+<tr><td><b>Densidade</b> (não dirig.)</td><td class="m">D = 2L / [n(n−1)]</td><td>0 a 1 → “a rede é D% conectada”</td></tr>
+<tr><td><b>Força média</b></td><td class="m">F = Σw<sub>i</sub> / L</td><td>“cada aresta tem peso médio F”</td></tr>
+</table>
+<p>n = nº vértices · L = nº arestas · Σk = 2L (sempre) ⇒ ⟨k⟩ = 2L/n · Inverso: L = D·n(n−1)/2</p>
+<table><tr><th>n</th><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>10</td></tr>
+<tr><th>n(n−1)/2</th><td>3</td><td>6</td><td>10</td><td>15</td><td>21</td><td>28</td><td>45</td></tr></table>
+<p><b>Ex. aula</b> (v1–v3:4, v1–v2:1, v2–v3:5, v3–v5:2, v5–v4:1): graus 2,2,3,1,2 → ⟨k⟩=10/5=<b>2</b> · D=10/20=<b>0,5 (50%)</b> · F=13/5=<b>2,6</b></p>
+<p><b>Lista 1</b> (v5 isolado, L=4): graus 2,2,3,1,0 → ⟨k⟩ = 8/5 = 1,6 · D = 8/20 = 0,4 (40%)</p></div>
+
+<div class="blk"><h2>Roteiro questão completa (Lista 3)</h2>
+<div class="row">
+<svg class="g" data-g="l3" viewBox="0 0 280 170" width="120"></svg>
+<table class="lm" data-r="v1,v2,v3,v4" data-c="v1,v2,v3,v4" data-m="0,3,0,0;0,0,2,4;0,0,0,1;0,0,0,0"></table>
+<span class="m">F={v1,v2,v2,v3}<br>T={v2,v3,v4,v4}<br>W={3,2,4,1}</span>
+</div>
+<ol>
+<li><b>Tipo</b>: ordenado → dirigido; W → ponderado.</li>
+<li><b>Desenhe</b> lendo F,T,W em colunas. <b>Matriz</b>: linha = sai, coluna = chega, peso no lugar do 1.</li>
+<li><b>Graus</b> (conte arestas, não pesos): k1=0+1=1 · k2=1+2=3 · k3=1+1=2 · k4=2+0=2</li>
+<li><b>Caminhos</b>: c(v1,v2)=1 · c(v1,v2,v3)=2 · c(v1,v2,v4)=2 · c(v1,v2,v3,v4)=3 · c(v2,v3)=1 · c(v2,v4)=1 · c(v2,v3,v4)=2 · c(v3,v4)=1</li>
+<li><b>Ciclo</b>: nenhum volta ao início → acíclico. <b>Conectividade</b>: só ida entre os pares → conexo.</li>
+<li><b>Métricas</b>: ⟨k⟩ = 8/4 = 2 · F = (3+2+4+1)/4 = 2,5</li>
+</ol>
+<p><b>Lista 2</b> (v1→v2, v2→v3, v3→v4, v4→v2): v1→v4 sim, c(v1,v2,v3,v4); v4→v1 não · v2 é adjacente a v1 e v4 · ciclo v2,v3,v4,v2 · conexo.</p></div>
+
+<div class="trap"><h3>PEGADINHAS DE GRAFOS</h3>
+<ul>
+<li>Grau em ponderado: conte <b>arestas</b>, não pesos. Pesos só entram na força F.</li>
+<li>F de matriz <b>não dirigida</b> ponderada: cada peso aparece 2× (a<sub>ij</sub> e a<sub>ji</sub>). Some só a metade de cima da diagonal.</li>
+<li>Não dirigido: cada aresta soma 1 no grau dos <b>dois</b> vértices; a matriz tem 1 nos dois lados.</li>
+<li>Dirigido: grau = <b>linha + coluna</b> do vértice na matriz.</li>
+<li>Vértice isolado (grau 0) <b>entra no n</b> do ⟨k⟩ e da D, e torna o grafo desconexo.</li>
+<li>⟨k⟩ divide por <b>n</b> (vértices); F divide por <b>L</b> (arestas). D só para não dirigido.</li>
+<li>Comprimento conta <b>arestas</b>: c(v1,v2,v3) = 2, não 3.</li>
+<li>No dirigido o caminho segue as setas: existir v1→v4 não garante v4→v1.</li>
+<li>v1→v2 e v2→v1 juntos já formam ciclo (comprimento 2).</li>
+<li>“Conexo” ≠ “fortemente conexo”: forte exige ida <b>e</b> volta para todo par.</li>
+<li>S = M·Mᵗ compara <b>linhas</b> (n×n); C = Mᵗ·M compara <b>colunas</b> (m×m). Não troque.</li>
+<li>Densidade em % : 0,5 = 50%. ⟨k⟩ pode dar decimal (1,6).</li>
+</ul></div>
+
+<div class="prov"><h3>FRASES PARA “JUSTIFIQUE”</h3>
+<ul>
+<li><b>Ciclo:</b> “Sim, pois há um caminho em que o primeiro e o último vértice coincidem: c(v1,v2,v3,v1).” / “Não, nenhum caminho sai de um vértice e retorna a ele; é acíclico.”</li>
+<li><b>Desconexo:</b> “O vértice v5 não tem ligação com nenhum outro vértice, logo não há caminho entre todos os pares.”</li>
+<li><b>Conexo (dirigido):</b> “Para todo par de vértices existe caminho de ida ou de volta.” <b>Forte:</b> “existe ida e volta entre quaisquer vértices.” <b>Fraco:</b> “v1 e v3 não possuem caminho em nenhum sentido.”</li>
+<li><b>Tipo:</b> “Dirigido, pois as arestas são pares ordenados; ponderado, pois há pesos W.”</li>
+</ul></div>
+</div>
+
+<script>
+(function(){
+document.querySelectorAll('.mx[data-m]').forEach(function(el){var rows=el.dataset.m.split(';').map(function(r){return r.split(',')});el.style.setProperty('--c',rows[0].length);el.innerHTML=rows.map(function(r){return r.map(function(x){return '<span>'+x.trim().replace(/-/g,'−')+'</span>'}).join('')}).join('')});
+document.querySelectorAll('table.lm[data-m]').forEach(function(t){var rows=t.dataset.m.split(';').map(function(r){return r.split(',')});var rl=t.dataset.r.split(','),cl=t.dataset.c.split(',');var h='<tr><th></th>'+cl.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>';rows.forEach(function(r,i){h+='<tr><th>'+rl[i]+'</th>'+r.map(function(x){return '<td>'+x.trim()+'</td>'}).join('')+'</tr>'});t.innerHTML=h});
+var G={
+ l3:{d:1,n:{v1:[35,45],v2:[140,45],v4:[245,45],v3:[110,135]},e:[['v1','v2',3],['v2','v3',2],['v2','v4',4],['v3','v4',1]]},
+ forte:{d:1,n:{v1:[100,30],v2:[165,120],v3:[35,120]},e:[['v1','v2'],['v2','v3'],['v3','v1']]},
+ conexo:{d:1,n:{v1:[100,30],v2:[165,120],v3:[35,120]},e:[['v1','v2'],['v2','v3']]},
+ fraco:{d:1,n:{v1:[100,30],v2:[165,120],v3:[35,120]},e:[['v1','v2'],['v3','v2']]}};
+var uid=0;
+document.querySelectorAll('svg.g[data-g]').forEach(function(svg){var g=G[svg.dataset.g],r=19,id='a'+(uid++),s='<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>';
+ g.e.forEach(function(e){var a=g.n[e[0]],b=g.n[e[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+  s+='<line class="e" x1="'+(a[0]+ux*r)+'" y1="'+(a[1]+uy*r)+'" x2="'+(b[0]-ux*(r+2))+'" y2="'+(b[1]-uy*(r+2))+'" marker-end="url(#'+id+')"/>';
+  if(e[2]!==undefined)s+='<text class="w" x="'+((a[0]+b[0])/2-uy*13)+'" y="'+((a[1]+b[1])/2+ux*13)+'">'+e[2]+'</text>'});
+ Object.keys(g.n).forEach(function(k){var p=g.n[k];s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"/><text x="'+p[0]+'" y="'+p[1]+'">'+k+'</text>'});
+ svg.innerHTML=s});
+/* aviso de overflow para conferência */
+window.__overflow=[].map.call(document.querySelectorAll('.page'),function(p){return p.scrollWidth>p.clientWidth+2});
+})();
+</script>
+</body></html>

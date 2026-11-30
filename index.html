@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Revisão de Matemática Discreta: matrizes, determinantes e teoria dos grafos, com exercícios resolvidos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231f5f9e%27/%3E%3Ccircle cx=%279%27 cy=%2710%27 r=%274%27 fill=%27white%27/%3E%3Ccircle cx=%2723%27 cy=%2710%27 r=%274%27 fill=%27white%27/%3E%3Ccircle cx=%2716%27 cy=%2723%27 r=%274%27 fill=%27white%27/%3E%3Cpath d=%27M9 10L23 10L16 23Z%27 stroke=%27white%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E">
+<title>Revisão Matriz e Grafos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: coluna única de leitura com abas fixas no topo; matrizes e grafos desenhados como objetos de "caderno quadriculado" */
+:root{
+  --bg:#f6f8fb; --paper:#ffffff; --fg:#17202b; --muted:#5a6878; --line:#d9e1ea;
+  --accent:#1f5f9e; --accent-soft:#e3eefa; --node:#eef3f8; --edge:#2f6f9f; --warn:#a4580b; --warn-soft:#fff3e3; --ok:#22743d; --ok-soft:#e6f4ea;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1520; --paper:#161e2b; --fg:#e4eaf2; --muted:#9aa8b8; --line:#2a3546;
+  --accent:#7fb4ea; --accent-soft:#1c2c42; --node:#1f2a3a; --edge:#7fb4ea; --warn:#f0b062; --warn-soft:#2e2414; --ok:#78c995; --ok-soft:#15281c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1520; --paper:#161e2b; --fg:#e4eaf2; --muted:#9aa8b8; --line:#2a3546;
+  --accent:#7fb4ea; --accent-soft:#1c2c42; --node:#1f2a3a; --edge:#7fb4ea; --warn:#f0b062; --warn-soft:#2e2414; --ok:#78c995; --ok-soft:#15281c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto}
+header.top{padding-block:28px 8px}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(28px,5vw,40px)/1.1 var(--display);margin:.3em 0 .25em;text-wrap:balance}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--fg)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding-block:12px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+nav.tabs button{font:600 14px var(--body);color:var(--muted);background:none;border:0;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs button:focus-visible,summary:focus-visible,.calc button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font:700 24px/1.2 var(--display);margin:36px 0 10px;text-wrap:balance}
+h2:first-child{margin-top:4px}
+h3{font:600 17px/1.3 var(--display);margin:24px 0 6px}
+p{margin:.5em 0;max-width:68ch}
+ul,ol{padding-left:1.3em;margin:.4em 0}
+li{margin:.2em 0}
+code,.m{font-family:var(--mono);font-size:.92em}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.tip{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:6px;padding:12px 16px;margin:14px 0}
+.tip b:first-child{color:var(--warn)}
+.formula{font-family:var(--mono);font-size:16px;background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.row>*{min-width:0}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+/* matriz com colchetes */
+.mx{display:inline-grid;grid-template-columns:repeat(var(--c),auto);column-gap:14px;row-gap:2px;padding:4px 10px;position:relative;font-family:var(--mono);font-variant-numeric:tabular-nums;vertical-align:middle;text-align:right}
+.mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:2px solid var(--fg)}
+.mx::before{left:0;border-right:0}.mx::after{right:0;border-left:0}
+.eq{font-family:var(--mono);display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* matriz rotulada (adjacência/incidência) */
+table.lm{border-collapse:collapse;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px}
+table.lm th{color:var(--accent);font-weight:600;padding:3px 9px}
+table.lm td{padding:3px 9px;text-align:center}
+table.lm tr th:first-child{border-right:2px solid var(--fg)}
+table.lm td.hi{background:var(--accent-soft);border-radius:4px}
+svg.g{max-width:100%;height:auto}
+svg.g .e{stroke:var(--edge);stroke-width:2;fill:none}
+svg.g .ah{fill:var(--edge)}
+svg.g circle{fill:var(--node);stroke:var(--edge);stroke-width:2}
+svg.g text{fill:var(--fg);font:600 12px var(--body);text-anchor:middle;dominant-baseline:central}
+svg.g text.w{fill:var(--warn);font-size:13px}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:2px}
+figure{margin:0}
+.ex{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.ex>.q{padding:14px 18px 4px}
+.ex summary{cursor:pointer;padding:8px 18px 12px;color:var(--accent);font-weight:600;font-size:14px;list-style:none}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary::before{content:"▸ "}
+.ex details[open] summary::before{content:"▾ "}
+.ex .a{border-top:1px dashed var(--line);padding:12px 18px 16px;background:var(--ok-soft);border-radius:0 0 10px 10px}
+.tag{font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tag.of{color:var(--ok)}
+.steps li{margin:.45em 0}
+.calc{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.calc .grid{display:inline-grid;gap:6px}
+.calc input{width:56px;padding:6px;font:15px var(--mono);text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.calc button{font:600 14px var(--body);padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer}
+.calc button.ghost{background:none;color:var(--accent)}
+.out{font-family:var(--mono);font-size:14px;white-space:pre-wrap;min-width:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--body);padding:9px 14px;border-radius:8px;text-decoration:none;border:1px solid var(--accent);color:var(--accent);background:var(--paper);cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--paper)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.done{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.done input{accent-color:var(--ok);width:16px;height:16px}
+.ex.is-done{border-color:var(--ok)}
+.progress{display:flex;align-items:center;gap:12px;margin:12px 0 4px;font-size:14px;color:var(--muted)}
+.bar{flex:1;max-width:320px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+footer{max-width:860px;margin:48px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.ex .a{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Matemática Discreta · Avaliação Final</div>
+  <h1>Revisão: Matriz e Grafos</h1>
+  <p class="lead">Tudo o que está nas Aulas 9 a 13 e nas duas listas, organizado para estudar: resumo de cada tema, contas resolvidas passo a passo e exercícios com resposta para você treinar.</p>
+  <div class="facts"><span class="chip">Prova: 03/12</span><span class="chip">Calculadora simples liberada</span><span class="chip">1 folha A4 de consulta (frente e verso)</span></div>
+  <div class="actions">
+    <a class="btn primary" href="Folha_de_Consulta_Matriz_Grafos.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Folha de consulta (PDF)</a>
+    <a class="btn" href="Folha_de_Consulta_Matriz_Grafos.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Folha em HTML</a>
+    <button class="btn" id="theme" type="button"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg><span>Tema escuro</span></button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="mat" aria-selected="true">Matrizes</button>
+  <button role="tab" data-tab="graf" aria-selected="false">Grafos</button>
+  <button role="tab" data-tab="ex" aria-selected="false">Exercícios</button>
+  <button role="tab" data-tab="calc" aria-selected="false">Conferir contas</button>
+  <button role="tab" data-tab="plano" aria-selected="false">Plano até a prova</button>
+</nav>
+
+<!-- ================= MATRIZES ================= -->
+<section id="mat" role="tabpanel">
+<h2>1. O que é uma matriz</h2>
+<p>Uma tabela de números em <b>linhas</b> e <b>colunas</b>. Escrevemos <span class="m">A<sub>m×n</sub></span>: <b>m</b> linhas e <b>n</b> colunas (sempre linha primeiro). O par m×n é a <b>dimensão</b> (ou ordem) da matriz.</p>
+<p>Cada elemento é <span class="m">a<sub>ij</sub></span>: o número que está na linha <b>i</b>, coluna <b>j</b>.</p>
+
+<h3>Lei de formação</h3>
+<p>A questão dá uma fórmula para <span class="m">a<sub>ij</sub></span> e você monta a matriz trocando i e j pela posição de cada elemento.</p>
+<div class="box">
+  <p><b>Exemplo (Lista, ex. 5):</b> <span class="m">M<sub>3×2</sub>, a<sub>ij</sub> = 2i + 3j</span></p>
+  <p class="m">a11 = 2·1+3·1 = 5 &nbsp; a12 = 2·1+3·2 = 8<br>a21 = 2·2+3·1 = 7 &nbsp; a22 = 2·2+3·2 = 10<br>a31 = 2·3+3·1 = 9 &nbsp; a32 = 2·3+3·2 = 12</p>
+  <div class="eq">M = <span class="mx" data-m="5,8;7,10;9,12"></span> &nbsp; Mᵗ = <span class="mx" data-m="5,7,9;8,10,12"></span></div>
+</div>
+
+<h2>2. Tipos de matriz</h2>
+<div class="scroll"><table class="t">
+<tr><th>Tipo</th><th>Definição</th><th>Exemplo</th></tr>
+<tr><td><b>Quadrada</b></td><td>nº de linhas = nº de colunas (m = n)</td><td><span class="mx" data-m="1,2;3,4"></span></td></tr>
+<tr><td><b>Nula</b></td><td>todos os elementos são 0</td><td><span class="mx" data-m="0,0;0,0"></span></td></tr>
+<tr><td><b>Oposta</b> (−A)</td><td>troca o sinal de todos os elementos</td><td>A=<span class="mx" data-m="2,-1;0,3"></span> → −A=<span class="mx" data-m="-2,1;0,-3"></span></td></tr>
+<tr><td><b>Identidade</b> (Iₙ)</td><td>quadrada; diagonal principal = 1, resto = 0</td><td><span class="mx" data-m="1,0,0;0,1,0;0,0,1"></span></td></tr>
+<tr><td><b>Triangular</b></td><td>quadrada; zeros <b>abaixo</b> da diagonal (superior) ou <b>acima</b> (inferior)</td><td>sup.: <span class="mx" data-m="1,4,2;0,3,5;0,0,6"></span></td></tr>
+<tr><td><b>Transposta</b> (Aᵗ)</td><td>linhas viram colunas. A<sub>m×n</sub> → Aᵗ<sub>n×m</sub></td><td><span class="mx" data-m="1,2,3;4,5,6"></span> → <span class="mx" data-m="1,4;2,5;3,6"></span></td></tr>
+<tr><td><b>Simétrica</b></td><td>A = Aᵗ (espelhada na diagonal). É o caso da matriz de adjacência de grafo <b>não dirigido</b></td><td><span class="mx" data-m="0,1,1;1,0,0;1,0,0"></span></td></tr>
+</table></div>
+
+<h2>3. Operações</h2>
+<h3>Soma e subtração</h3>
+<p>Só entre matrizes de <b>mesma dimensão</b>. Faz elemento a elemento, na mesma posição.</p>
+<div class="eq"><span class="mx" data-m="1,-2;3,0"></span> + <span class="mx" data-m="4,1;-1,5"></span> = <span class="mx" data-m="5,-1;2,5"></span></div>
+<h3>Constante × matriz</h3>
+<p>Multiplica <b>todos</b> os elementos pela constante.</p>
+<div class="eq">3 · <span class="mx" data-m="1,-2;3,0"></span> = <span class="mx" data-m="3,-6;9,0"></span></div>
+<h3>Igualdade (achar x, y, z)</h3>
+<p>Duas matrizes são iguais quando cada posição é igual. Monte uma equação por posição.</p>
+<div class="eq"><span class="mx" data-m="x+1,3;2y,z-4"></span> = <span class="mx" data-m="5,3;8,1"></span> → x+1=5, 2y=8, z−4=1 → <b>x=4, y=4, z=5</b></div>
+
+<h3>Multiplicação entre matrizes</h3>
+<div class="formula">A(m×n) · B(n×p) = C(m×p) &nbsp;&nbsp; ← colunas de A = linhas de B</div>
+<p>Os números “de dentro” precisam ser iguais; os “de fora” dão a dimensão do resultado. Cada elemento <span class="m">c<sub>ij</sub></span> = <b>linha i de A</b> “vezes” <b>coluna j de B</b>: multiplica par a par e soma.</p>
+<div class="box">
+  <p><b>Exemplo (Lista, ex. 1):</b></p>
+  <div class="eq">A = <span class="mx" data-m="1,0;2,1"></span> B = <span class="mx" data-m="2,1;0,1"></span></div>
+  <p class="m">c11 = (1)(2)+(0)(0) = 2 &nbsp;&nbsp; c12 = (1)(1)+(0)(1) = 1<br>c21 = (2)(2)+(1)(0) = 4 &nbsp;&nbsp; c22 = (2)(1)+(1)(1) = 3</p>
+  <div class="eq">A×B = <span class="mx" data-m="2,1;4,3"></span> &nbsp; mas &nbsp; B×A = <span class="mx" data-m="4,1;2,1"></span></div>
+  <p>Repare: <b>A×B ≠ B×A</b>. A ordem importa.</p>
+</div>
+<div class="tip"><b>Atenção:</b> A<sub>2×3</sub> · B<sub>3×4</sub> existe e dá 2×4. Já B<sub>3×4</sub> · A<sub>2×3</sub> <b>não existe</b> (4 ≠ 2). Sempre escreva as dimensões lado a lado antes de começar.</div>
+
+<h2>4. Determinante</h2>
+<p>Um número associado a uma matriz <b>quadrada</b>. Notação: <span class="m">det(A)</span>. Na disciplina: ordem 1, 2 e 3.</p>
+<h3>Ordem 1</h3>
+<p>É o próprio elemento: det[7] = 7.</p>
+<h3>Ordem 2: principal menos secundária</h3>
+<div class="formula">det [a b ; c d] = a·d − b·c</div>
+<div class="eq">det <span class="mx" data-m="3,-1;-5,2"></span> = (3·2) − ((−1)·(−5)) = 6 − 5 = <b>1</b> &nbsp;<span class="tag">Lista ex. 4</span></div>
+<h3>Ordem 3: regra de Sarrus</h3>
+<ol class="steps">
+  <li>Repita as <b>duas primeiras colunas</b> à direita da matriz.</li>
+  <li>Trace as 3 diagonais que descem para a direita (↘) e as 3 que sobem (↗, ou descem para a esquerda).</li>
+  <li>Multiplique cada diagonal. <b>det = (soma das ↘) − (soma das ↗)</b>. “Direita menos esquerda.”</li>
+</ol>
+<div class="box">
+<p><b>Exemplo:</b> A = <span class="mx" data-m="2,1,3;0,-1,4;1,2,1"></span></p>
+<p class="m">2 &nbsp;1 &nbsp;3 | 2 &nbsp;1<br>0 −1 &nbsp;4 | 0 −1<br>1 &nbsp;2 &nbsp;1 | 1 &nbsp;2</p>
+<p class="m">↘: 2·(−1)·1 = −2 &nbsp; 1·4·1 = 4 &nbsp; 3·0·2 = 0 &nbsp;→ soma = 2<br>↗: 3·(−1)·1 = −3 &nbsp; 2·4·2 = 16 &nbsp; 1·0·1 = 0 &nbsp;→ soma = 13</p>
+<p class="m"><b>det(A) = 2 − 13 = −11</b></p>
+</div>
+<div class="tip"><b>Atalhos para conferir</b> (propriedades válidas, úteis na prova):
+<ul>
+<li>Se uma linha é múltipla de outra (ou tem uma fila toda de zeros), <b>det = 0</b>. Lista ex. 8: linha 3 = 2 × linha 1 → det = 0.</li>
+<li><b>det(Aᵗ) = det(A)</b> e <b>det(A·B) = det(A)·det(B)</b>. Lista ex. 3a: det(A)=7 → det(A·Aᵗ)=7·7=49.</li>
+<li><b>det(k·A) = kⁿ·det(A)</b>, onde n é a ordem. Para 3×3: det(2B) = 8·det(B). Lista ex. 3b: det(B)=0 → det(2B)=0.</li>
+<li>Faça a conta “do jeito da aula” e use o atalho só para conferir.</li>
+</ul></div>
+</section>
+
+<!-- ================= GRAFOS ================= -->
+<section id="graf" role="tabpanel" hidden>
+<h2>1. O que é um grafo</h2>
+<p>Uma estrutura que representa <b>relações</b> entre objetos: os objetos são <b>vértices</b> (nós) e as relações são <b>arestas</b> (ligações). Exemplos: redes sociais (segue/seguido), redes de computadores, transporte, links entre páginas.</p>
+<div class="formula">G = (N, L) &nbsp;&nbsp;|&nbsp;&nbsp; ponderado: G = (N, L, W)</div>
+<p>N = conjunto de vértices, L = conjunto de arestas, W = pesos das arestas.</p>
+<h3>Euler e as 7 pontes de Königsberg (1736)</h3>
+<p>Dá para passar por todas as pontes (arestas) <b>uma única vez</b>? Euler mostrou que sim apenas se <b>todos os vértices têm grau par</b>, ou se <b>exatamente dois</b> têm grau ímpar. Em Königsberg os 4 vértices tinham grau ímpar (3, 3, 3, 5), então era impossível.</p>
+
+<h2>2. Dirigido × não dirigido</h2>
+<div class="scroll"><table class="t">
+<tr><th></th><th>Dirigido (dígrafo)</th><th>Não dirigido</th></tr>
+<tr><td>Aresta</td><td>seta com sentido: (v1, v2) sai de v1 e vai para v2</td><td>linha sem sentido: {v1, v2} = {v2, v1}</td></tr>
+<tr><td>Laço (self-loop)</td><td>admite</td><td>não admite</td></tr>
+<tr><td>Adjacência</td><td>(v1, v2): <b>v2 é adjacente a v1</b> (vizinho de v1)</td><td>simétrica: v1 vizinho de v2 e vice-versa</td></tr>
+<tr><td>Grau</td><td>k<sub>in</sub> = setas que <b>entram</b>, k<sub>out</sub> = setas que <b>saem</b>, k = k<sub>in</sub> + k<sub>out</sub></td><td>k = número de arestas ligadas ao vértice</td></tr>
+<tr><td>Matriz de adjacência</td><td>não simétrica; <b>linha</b> soma k<sub>out</sub>, <b>coluna</b> soma k<sub>in</sub></td><td>simétrica (A = Aᵗ), diagonal 0; soma da linha = grau</td></tr>
+</table></div>
+<div class="row">
+  <figure><svg class="g" data-g="und" viewBox="0 0 280 190" width="280"></svg><div class="cap">não dirigido (exemplo da aula)</div></figure>
+  <figure><svg class="g" data-g="l2" viewBox="0 0 240 190" width="240"></svg><div class="cap">dirigido (Lista, ex. 2)</div></figure>
+</div>
+
+<h2>3. Caminho, comprimento e ciclo</h2>
+<ul>
+<li><b>Caminho</b> de vi até vj: sequência de vértices ligados por arestas (no dirigido, seguindo as setas). Escreve-se c(v1, v2, v3).</li>
+<li><b>Comprimento</b>: número de <b>arestas</b> do caminho (não de vértices). c(v1, v2, v3, v4) tem comprimento 3.</li>
+<li><b>Ciclo</b>: caminho que começa e termina no <b>mesmo vértice</b>, sem repetir arestas. Ex.: c(v1, v2, v3, v1) tem comprimento 3. Alguns autores exigem pelo menos 3 vértices.</li>
+<li>Grafo com ciclo: <b>cíclico</b>. Sem nenhum ciclo: <b>acíclico</b>.</li>
+</ul>
+
+<h2>4. Conectividade</h2>
+<p><b>Não dirigido:</b> <b>conexo</b> se existe caminho entre todo par de vértices; senão, <b>desconexo</b> (por exemplo, um vértice isolado).</p>
+<p><b>Dirigido:</b> três níveis. Teste cada par de vértices.</p>
+<div class="scroll"><table class="t">
+<tr><th>Classificação</th><th>Regra</th></tr>
+<tr><td><b>Fortemente conexo</b></td><td>para todo par vi, vj existe caminho de ida <b>e</b> de volta</td></tr>
+<tr><td><b>Conexo</b></td><td>para todo par existe caminho de ida <b>ou</b> de volta (pelo menos um sentido)</td></tr>
+<tr><td><b>Fracamente conexo</b></td><td>o desenho não está “quebrado” (ignorando as setas tudo se liga), mas há algum par sem caminho em nenhum dos dois sentidos</td></tr>
+</table></div>
+<div class="row">
+  <figure><svg class="g" data-g="forte" viewBox="0 0 200 150" width="200"></svg><div class="cap">fortemente conexo</div></figure>
+  <figure><svg class="g" data-g="conexo" viewBox="0 0 200 150" width="200"></svg><div class="cap">conexo</div></figure>
+  <figure><svg class="g" data-g="fraco" viewBox="0 0 200 150" width="200"></svg><div class="cap">fracamente conexo (v1 e v3 não se alcançam)</div></figure>
+</div>
+
+<h2>5. Representações</h2>
+<h3>Lista de arestas (F, T, W)</h3>
+<p>F = “from” (de), T = “to” (para), W = pesos. Leia em colunas: a 1ª aresta é F[1]→T[1] com peso W[1], e assim por diante.</p>
+<div class="box"><p class="m">F = {v1, v2, v2, v3}<br>T = {v2, v3, v4, v4}<br>W = {3, 2, 4, 1}</p><p>→ v1→v2 (3), v2→v3 (2), v2→v4 (4), v3→v4 (1). <span class="tag">Lista ex. 3</span></p>
+<p>Em grafo não dirigido a ordem de F e T não importa. Quando a questão diz “de maneira <b>ordenada</b>” ou “pares ordenados”, o grafo é <b>dirigido</b>.</p></div>
+
+<h3>Matriz de adjacência (n × n)</h3>
+<p>Linhas e colunas são os vértices. a<sub>ij</sub> = 1 se existe aresta de vi para vj, 0 se não existe. Se for ponderado, coloque o <b>peso</b> no lugar do 1.</p>
+<div class="row">
+  <table class="lm" data-r="v1,v2,v3,v4,v5" data-c="v1,v2,v3,v4,v5" data-m="0,1,1,0,0;1,0,1,0,0;1,1,0,0,1;0,0,0,0,1;0,0,1,1,0"></table>
+  <p style="max-width:34ch">Matriz do grafo não dirigido acima: <b>simétrica</b>. Soma da linha v3 = 3 = grau de v3.</p>
+</div>
+
+<h3>Matriz de incidência (n × m) e as duas operações</h3>
+<p>Linhas = vértices (ex.: empresas, perfis); colunas = outro conjunto (ex.: produtos, perfis seguidos). 1 = “vi se liga a / tem / segue o item”. Não precisa ser quadrada.</p>
+<div class="formula">S = M · Mᵗ (n×n) &nbsp;&nbsp;→ similaridade entre os vértices (linhas)</div>
+<div class="formula">C = Mᵗ · M (m×m) &nbsp;&nbsp;→ coocorrência entre os itens (colunas)</div>
+<ul>
+<li><b>S</b>: fora da diagonal = quantos itens vi e vj têm <b>em comum</b>. Diagonal = quantos itens cada vértice tem.</li>
+<li><b>C</b>: fora da diagonal = quantos vértices têm os dois itens <b>juntos</b>. Diagonal = em quantos vértices cada item aparece.</li>
+<li>S e C são <b>simétricas</b>. Para desenhar o grafo: ligue i e j quando o valor fora da diagonal for maior que 0 (o valor pode virar peso).</li>
+</ul>
+<div class="box">
+<p><b>Lista, ex. 4</b> (empresas v1–v3 × produtos a–d):</p>
+<div class="row">
+  <div>G = <table class="lm" data-r="v1,v2,v3" data-c="a,b,c,d" data-m="0,1,1,0;0,0,1,1;1,1,0,1"></table></div>
+  <div>S = G·Gᵗ = <table class="lm" data-r="v1,v2,v3" data-c="v1,v2,v3" data-m="2,1,1;1,2,1;1,1,3"></table></div>
+</div>
+<p class="m">S(v1,v2) = linha v1 · linha v2 = 0·0 + 1·0 + 1·1 + 0·1 = 1 (só o produto c em comum)</p>
+<div class="row">
+  <div>C = Gᵗ·G = <table class="lm" data-r="a,b,c,d" data-c="a,b,c,d" data-m="1,1,0,1;1,2,1,1;0,1,2,1;1,1,1,2"></table></div>
+  <p style="max-width:36ch">Grafo de coocorrência: a–b, a–d, b–c, b–d, c–d (a e c não aparecem juntos: 0).</p>
+</div>
+<div class="tip"><b>Correção do gabarito:</b> no PDF do gabarito a matriz S aparece como “2, 1, 1 / 1, 1, 1 / 1, 1, 1”. Pela conta, v2 tem 2 produtos (c, d) e v3 tem 3 (a, b, d), então a diagonal correta é <b>2, 2, 3</b>. A parte de fora da diagonal (tudo 1) e o grafo do gabarito estão certos.</div>
+<p>Para calcular rápido: <b>S(i,j) = produto da linha i pela linha j de M</b>; <b>C(i,j) = produto da coluna i pela coluna j de M</b>. Não precisa escrever a transposta.</p>
+</div>
+
+<h2>6. Métricas topológicas</h2>
+<div class="scroll"><table class="t">
+<tr><th>Métrica</th><th>Fórmula</th><th>Interpretação</th></tr>
+<tr><td><b>Grau médio</b> ⟨k⟩</td><td class="m">⟨k⟩ = (k1 + k2 + … + kn) / n</td><td>“em média os vértices se conectam ⟨k⟩ vezes”</td></tr>
+<tr><td><b>Densidade</b> D<br><span class="tag">só não dirigido</span></td><td class="m">D = 2·L / (n·(n−1))</td><td>fração das ligações possíveis que existem (0 a 1, ou %)</td></tr>
+<tr><td><b>Força média</b> F<br><span class="tag">ponderado</span></td><td class="m">F = (w1 + … + wL) / L</td><td>peso médio de cada aresta</td></tr>
+</table></div>
+<p>n = número de vértices, L = número de arestas (ligações), k = grau, w = peso.</p>
+<div class="row">
+  <figure><svg class="g" data-g="pond" viewBox="0 0 280 190" width="280"></svg><div class="cap">exemplo da Aula 13</div></figure>
+  <div class="box" style="flex:1;min-width:240px">
+  <p class="m">graus: v1=2, v2=2, v3=3, v4=1, v5=2<br>⟨k⟩ = 10/5 = <b>2</b><br>D = 2·5 / (5·4) = 10/20 = <b>0,5 (50%)</b><br>F = (4+1+5+2+1)/5 = 13/5 = <b>2,6</b></p>
+  </div>
+</div>
+<div class="tip"><b>Confira sempre:</b> num grafo não dirigido, a soma dos graus é 2·L (cada aresta conta para 2 vértices). No dirigido, soma de k<sub>in</sub> = soma de k<sub>out</sub> = L. Então ⟨k⟩ = 2L/n nos dois casos.</div>
+
+<h2>7. Roteiro para a questão “completa”</h2>
+<p>A Lista ex. 3 pede tudo de uma vez. Siga esta ordem:</p>
+<ol class="steps">
+<li><b>Classifique:</b> tem sentido (pares ordenados, setas)? → dirigido. Tem W? → ponderado.</li>
+<li><b>Desenhe</b> lendo F, T, W em colunas.</li>
+<li><b>Matriz de adjacência</b>: linha = de onde sai, coluna = para onde vai; peso no lugar do 1.</li>
+<li><b>Graus</b>: dirigido → k = k<sub>in</sub> + k<sub>out</sub> (coluna + linha da matriz, contando arestas, não pesos).</li>
+<li><b>Caminhos</b>: liste c(…) = comprimento, seguindo as setas.</li>
+<li><b>Ciclo</b>: alguma volta para o vértice de partida? Senão, acíclico.</li>
+<li><b>Conectividade</b>: teste os pares (forte / conexo / fraco).</li>
+<li><b>Métricas</b>: ⟨k⟩ = soma dos graus / n; F = soma dos pesos / L; D só se for não dirigido.</li>
+</ol>
+<div class="box">
+<div class="row">
+<figure><svg class="g" data-g="l3" viewBox="0 0 280 170" width="280"></svg><div class="cap">Lista ex. 3</div></figure>
+<table class="lm" data-r="v1,v2,v3,v4" data-c="v1,v2,v3,v4" data-m="0,3,0,0;0,0,2,4;0,0,0,1;0,0,0,0"></table>
+</div>
+<p class="m">k1 = 0+1 = 1 · k2 = 1+2 = 3 · k3 = 1+1 = 2 · k4 = 2+0 = 2<br>⟨k⟩ = 8/4 = 2 · F = (3+2+4+1)/4 = 2,5<br>Acíclico · Conexo (sempre há ida ou volta, nunca as duas)</p>
+</div>
+</section>
+
+<!-- ================= EXERCÍCIOS ================= -->
+<section id="ex" role="tabpanel" hidden>
+<p>Tente resolver no papel antes de abrir a resposta. <span class="tag of">Lista oficial</span> = exercício da professora (resposta do gabarito dela). <span class="tag">Treino</span> = exercício novo no mesmo estilo.</p>
+
+<h2>Matrizes</h2>
+<div id="exm"></div>
+<h2>Grafos</h2>
+<div id="exg"></div>
+</section>
+
+<!-- ================= CALCULADORA ================= -->
+<section id="calc" role="tabpanel" hidden>
+<h2>Conferir suas contas</h2>
+<p>Use para checar o que você resolveu à mão durante o estudo. Na prova só vale a calculadora simples, então treine a conta no papel.</p>
+<h3>Determinante 2×2 ou 3×3</h3>
+<div class="calc">
+  <div>
+    <div class="row" style="gap:8px;margin-bottom:8px"><button class="ghost" id="d2">2×2</button><button class="ghost" id="d3">3×3</button></div>
+    <div class="grid" id="dgrid"></div>
+    <div style="margin-top:10px"><button id="dgo">Calcular det</button></div>
+  </div>
+  <div class="out" id="dout" aria-live="polite"></div>
+</div>
+<h3>Produto A × B</h3>
+<p>Digite cada matriz com linhas separadas por <b>;</b> e números por espaço ou vírgula. Ex.: <span class="m">1 0; 2 1</span></p>
+<div class="calc">
+  <div style="display:grid;gap:8px">
+    <label for="ma">A</label><input id="ma" style="width:220px;text-align:left" value="1 0; 2 1">
+    <label for="mb">B</label><input id="mb" style="width:220px;text-align:left" value="2 1; 0 1">
+    <div><button id="mgo">Calcular A × B</button></div>
+  </div>
+  <div class="out" id="mout" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ================= PLANO ================= -->
+<section id="plano" role="tabpanel" hidden>
+<h2>Plano até 03/12</h2>
+<div class="box"><p><b>Hoje (30/11): Matrizes.</b> Leia a aba Matrizes. Refaça a Lista de Matriz inteira sem olhar o gabarito. Depois faça os exercícios de treino de matriz.</p></div>
+<div class="box"><p><b>01/12: Grafos.</b> Leia a aba Grafos. Refaça a Lista de Grafos (ex. 1 a 4) sem olhar. Atenção especial ao ex. 3 (questão completa) e ao ex. 4 (S e C).</p></div>
+<div class="box"><p><b>02/12: Folha de consulta + revisão.</b> Imprima a <a href="Folha_de_Consulta_Matriz_Grafos.pdf" target="_blank" rel="noopener">folha de consulta (PDF)</a> em frente e verso, tamanho real (100%). Faça os exercícios de treino de grafos. Releia as pegadinhas abaixo.</p></div>
+<h2>Pegadinhas que mais derrubam</h2>
+<ul>
+<li>m×n é <b>linha × coluna</b>; a<sub>ij</sub> é linha i, coluna j.</li>
+<li>Transposta muda a dimensão: 3×2 vira 2×3.</li>
+<li>Multiplicação: confira colunas de A = linhas de B antes de começar. A×B ≠ B×A.</li>
+<li>Sarrus: ↘ <b>menos</b> ↗. Cuidado com sinal de número negativo dentro do produto.</li>
+<li>2×2: (−1)·(−5) = +5, então 6 − (+5) = 1.</li>
+<li>Comprimento de caminho = número de <b>arestas</b>.</li>
+<li>Dirigido: grau = entrada + saída. Na matriz: linha = saída, coluna = entrada.</li>
+<li>Dirigido: “v2 é adjacente a v1” quando a seta vai de v1 para v2.</li>
+<li>Densidade é para grafo <b>não dirigido</b>. ⟨k⟩ divide por <b>n</b> (vértices); F divide por <b>L</b> (arestas).</li>
+<li>Vértice isolado (sem arestas) → grafo <b>desconexo</b>; ele ainda entra no n.</li>
+<li>S = M·Mᵗ compara as <b>linhas</b>; C = Mᵗ·M compara as <b>colunas</b>.</li>
+</ul>
+</section>
+</div>
+<footer>Material de estudo de Matemática Discreta (Aulas 9 a 13: Matriz, Determinante e Teoria dos Grafos). Os exercícios marcados como “Lista oficial” seguem as listas da disciplina; os de “Treino” foram criados para revisão. Seu progresso fica salvo só neste navegador.</footer>
+
+<script>
+(function(){
+window.__done=true;
+/* ---------- matrizes ---------- */
+function renderMx(root){
+  root.querySelectorAll('.mx[data-m]').forEach(function(el){
+    var rows=el.dataset.m.split(';').map(function(r){return r.split(',')});
+    el.style.setProperty('--c',rows[0].length);
+    el.innerHTML=rows.map(function(r){return r.map(function(x){return '<span>'+x.trim().replace(/-/g,'−')+'</span>'}).join('')}).join('');
+  });
+  root.querySelectorAll('table.lm[data-m]').forEach(function(t){
+    var rows=t.dataset.m.split(';').map(function(r){return r.split(',')});
+    var rl=t.dataset.r.split(','),cl=t.dataset.c.split(',');
+    var h='<tr><th></th>'+cl.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>';
+    rows.forEach(function(r,i){h+='<tr><th>'+rl[i]+'</th>'+r.map(function(x){return '<td'+(x.trim()!=='0'?' class="hi"':'')+'>'+x.trim()+'</td>'}).join('')+'</tr>'});
+    t.innerHTML=h;
+  });
+}
+/* ---------- grafos ---------- */
+var G={
+ und:{n:{v1:[50,40],v3:[170,40],v2:[110,105],v5:[235,105],v4:[170,165]},e:[['v1','v3'],['v1','v2'],['v2','v3'],['v3','v5'],['v5','v4']]},
+ pond:{n:{v1:[50,40],v3:[170,40],v2:[110,105],v5:[235,105],v4:[170,165]},e:[['v1','v3',4],['v1','v2',1],['v2','v3',5],['v3','v5',2],['v5','v4',1]]},
+ l2:{d:1,n:{v3:[120,35],v2:[55,100],v4:[185,100],v1:[40,165]},e:[['v1','v2'],['v2','v3'],['v3','v4'],['v4','v2']]},
+ l3:{d:1,n:{v1:[35,45],v2:[140,45],v4:[245,45],v3:[110,135]},e:[['v1','v2',3],['v2','v3',2],['v2','v4',4],['v3','v4',1]]},
+ forte:{d:1,n:{v1:[100,30],v2:[165,120],v3:[35,120]},e:[['v1','v2'],['v2','v3'],['v3','v1']]},
+ conexo:{d:1,n:{v1:[100,30],v2:[165,120],v3:[35,120]},e:[['v1','v2'],['v2','v3']]},
+ fraco:{d:1,n:{v1:[100,30],v2:[165,120],v3:[35,120]},e:[['v1','v2'],['v3','v2']]},
+ g1:{n:{v1:[40,40],v2:[130,40],v3:[220,40],v4:[85,130],v5:[220,130]},e:[['v1','v2'],['v1','v4'],['v2','v3'],['v2','v4'],['v3','v5']]},
+ g2:{d:1,n:{v1:[50,40],v2:[190,40],v3:[120,130],v4:[230,150]},e:[['v1','v2'],['v1','v3'],['v2','v3'],['v3','v1'],['v4','v3']]},
+ g3:{n:{v1:[40,40],v2:[160,40],v3:[100,130],v4:[230,130]},e:[['v1','v2',3],['v1','v3',5],['v2','v3',2],['v3','v4',6]]},
+ g4:{d:1,n:{v1:[40,40],v2:[160,40],v3:[100,130],v4:[240,110]},e:[['v1','v2'],['v2','v3'],['v2','v4'],['v3','v1']]},
+ l1:{n:{v1:[40,40],v3:[160,40],v2:[100,110],v4:[230,110],v5:[160,165]},e:[['v1','v3'],['v1','v2'],['v2','v3'],['v3','v4']]}
+};
+var uid=0;
+function drawGraph(svg){
+  var g=G[svg.dataset.g]; if(!g)return; var r=17, id='ah'+(uid++), s='';
+  if(g.d) s+='<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>';
+  g.e.forEach(function(e){
+    var a=g.n[e[0]],b=g.n[e[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,off=0;
+    if(g.d && g.e.some(function(f){return f[0]===e[1]&&f[1]===e[0]})) off=6;
+    var px=-uy*off,py=ux*off;
+    var x1=a[0]+ux*r+px,y1=a[1]+uy*r+py,x2=b[0]-ux*(r+2)+px,y2=b[1]-uy*(r+2)+py;
+    s+='<line class="e" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"'+(g.d?' marker-end="url(#'+id+')"':'')+'/>';
+    if(e[2]!==undefined){var mx=(a[0]+b[0])/2-uy*12+px,my=(a[1]+b[1])/2+ux*12+py;s+='<text class="w" x="'+mx+'" y="'+my+'">'+e[2]+'</text>'}
+  });
+  Object.keys(g.n).forEach(function(k){var p=g.n[k];s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"/><text x="'+p[0]+'" y="'+p[1]+'">'+k+'</text>'});
+  svg.innerHTML=s;
+}
+/* ---------- exercícios ---------- */
+var exn=0;function ex(tag,q,a){var i=exn++;return '<div class="ex"><div class="q"><div class="qh"><span class="tag'+(tag==='Lista oficial'?' of':'')+'">'+tag+'</span>'+(window.__done?'<label class="done"><input type="checkbox" id="done'+i+'" data-i="'+i+'"> já fiz</label>':'')+'</div><div>'+q+'</div></div><details><summary>Ver resposta</summary><div class="a">'+a+'</div></details></div>'}
+var M=function(m){return '<span class="mx" data-m="'+m+'"></span>'};
+var LM=function(r,c,m){return '<table class="lm" data-r="'+r+'" data-c="'+c+'" data-m="'+m+'"></table>'};
+var SV=function(k,w){return '<svg class="g" data-g="'+k+'" viewBox="0 0 280 190" width="'+(w||260)+'"></svg>'};
+var exm=[
+ ex('Lista oficial','<b>1.</b> A = '+M('1,0;2,1')+' e B = '+M('2,1;0,1')+'. Determine A×B e B×A.','<div class="eq">A×B = '+M('2,1;4,3')+' &nbsp; B×A = '+M('4,1;2,1')+'</div><p>Resultados diferentes: a multiplicação não é comutativa.</p>'),
+ ex('Lista oficial','<b>2.</b> A = '+M('2,3,2,1;1,4,3,2')+'. Determine M = Aᵗ·A.','<p>Aᵗ é 4×2 e A é 2×4, então M é 4×4. Cada M(i,j) = coluna i de A · coluna j de A.</p><div class="eq">M = '+M('5,10,7,4;10,25,18,11;7,18,13,8;4,11,8,5')+'</div><p class="m">Ex.: M(1,2) = 2·3 + 1·4 = 10</p>'),
+ ex('Lista oficial','<b>3.</b> A = '+M('2,3;1,5')+', B = '+M('1,1,2;3,1,0;5,3,4')+'. a) det(A·Aᵗ) b) det(2B)','<div class="eq">A·Aᵗ = '+M('13,17;17,26')+'</div><p class="m">a) 13·26 − 17·17 = 338 − 289 = <b>49</b><br>b) 2B por Sarrus: (144+0+32) − (96+80) = 176 − 176 = <b>0</b></p><p>Atalho: det(A)=7 → 7² = 49. det(B)=0 → det(2B)=2³·0=0.</p>'),
+ ex('Lista oficial','<b>4.</b> det de M = '+M('3,-1;-5,2'),'<p class="m">(3·2) − ((−1)·(−5)) = 6 − 5 = <b>1</b></p>'),
+ ex('Lista oficial','<b>5.</b> Determine Mᵗ, dado M<sub>3×2</sub>: a<sub>ij</sub> = 2i + 3j.','<div class="eq">M = '+M('5,8;7,10;9,12')+' → Mᵗ = '+M('5,7,9;8,10,12')+'</div>'),
+ ex('Lista oficial','<b>6.</b> A − 2Bᵗ, com A = '+M('1,2;3,4;5,6')+' e B = '+M('-1,3,2;2,0,1'),'<div class="eq">Bᵗ = '+M('-1,2;3,0;2,1')+' 2Bᵗ = '+M('-2,4;6,0;4,2')+'</div><div class="eq">A − 2Bᵗ = '+M('3,-2;-3,4;1,4')+'</div>'),
+ ex('Lista oficial','<b>7.</b> '+M('-1,3,2;2,0,1')+' × '+M('1,1,0;1,1,2;2,0,1'),'<p>2×3 · 3×3 = 2×3.</p><p class="m">c11 = −1+3+4 = 6 · c12 = −1+3+0 = 2 · c13 = 0+6+2 = 8<br>c21 = 2+0+2 = 4 · c22 = 2+0+0 = 2 · c23 = 0+0+1 = 1</p><div class="eq">'+M('6,2,8;4,2,1')+'</div>'),
+ ex('Lista oficial','<b>8.</b> det '+M('1,2,3;1,1,0;2,4,6'),'<p class="m">↘: 1·1·6 + 2·0·2 + 3·1·4 = 6 + 0 + 12 = 18<br>↗: 3·1·2 + 1·0·4 + 2·1·6 = 6 + 0 + 12 = 18<br>det = 18 − 18 = <b>0</b></p><p>Atalho: linha 3 = 2 × linha 1. (O gabarito escreve (0+0+12)−(12+0+0); dá o mesmo 0.)</p>'),
+ ex('Treino','<b>T1.</b> Construa A<sub>3×2</sub> com a<sub>ij</sub> = i − 2j.','<div class="eq">'+M('-1,-3;0,-2;1,-1')+'</div><p class="m">a11 = 1−2 = −1, a12 = 1−4 = −3, a21 = 2−2 = 0 …</p>'),
+ ex('Treino','<b>T2.</b> Construa B<sub>2×2</sub> com b<sub>ij</sub> = i + j se i = j, e b<sub>ij</sub> = i·j se i ≠ j.','<div class="eq">'+M('2,2;2,4')+'</div>'),
+ ex('Treino','<b>T3.</b> A = '+M('1,-2;3,0')+', B = '+M('4,1;-1,5')+'. Calcule A − B, Aᵗ e −B.','<div class="eq">A − B = '+M('-3,-3;4,-5')+' Aᵗ = '+M('1,3;-2,0')+' −B = '+M('-4,-1;1,-5')+'</div>'),
+ ex('Treino','<b>T4.</b> A é 2×3 e B é 3×4. Quais existem: A·B, B·A, A+B? Qual a dimensão?','<p>A·B existe e é <b>2×4</b>. B·A não existe (4 ≠ 2). A+B não existe (dimensões diferentes).</p>'),
+ ex('Treino','<b>T5.</b> '+M('1,0,2;-1,3,1')+' × '+M('2,1;0,1;1,-1'),'<p>2×3 · 3×2 = 2×2.</p><div class="eq">'+M('4,-1;-1,1')+'</div><p class="m">c11 = 2+0+2 = 4 · c12 = 1+0−2 = −1 · c21 = −2+0+1 = −1 · c22 = −1+3−1 = 1</p>'),
+ ex('Treino','<b>T6.</b> Calcule det '+M('5,2;3,4')+' e det '+M('-2,3;4,-1'),'<p class="m">20 − 6 = <b>14</b><br>(−2)(−1) − (3)(4) = 2 − 12 = <b>−10</b></p>'),
+ ex('Treino','<b>T7.</b> Para que valores de x temos det '+M('x,2;3,x')+' = 10?','<p class="m">x² − 6 = 10 → x² = 16 → <b>x = 4 ou x = −4</b></p>'),
+ ex('Treino','<b>T8.</b> A = '+M('1,2;3,1')+'. Calcule det(A), det(A·Aᵗ) e det(3A).','<p class="m">det(A) = 1 − 6 = −5<br>det(A·Aᵗ) = (−5)·(−5) = 25<br>det(3A) = 3²·(−5) = −45 (ou calcule 3A = [3 6; 9 3]: 9 − 54 = −45)</p>')
+];
+var exg=[
+ ex('Lista oficial','<b>1.</b> Não dirigido, N = {v1,…,v5}, L = {{v1,v2},{v1,v3},{v2,v3},{v3,v4}}. a) matriz de adjacência b) grafo c) tem ciclo? d) conectividade.','<div class="row">'+LM('v1,v2,v3,v4,v5','v1,v2,v3,v4,v5','0,1,1,0,0;1,0,1,0,0;1,1,0,1,0;0,0,1,0,0;0,0,0,0,0')+SV('l1',240)+'</div><p>c) Sim: c(v1, v2, v3, v1). d) <b>Desconexo</b>: v5 não tem nenhuma ligação.</p>'),
+ ex('Lista oficial','<b>2.</b> Dirigido, F = {v1,v2,v3,v4}, T = {v2,v3,v4,v2}. a) grafo b) caminho v1→v4? v4→v1? c) v2 é adjacente a quem? d) ciclo? e) conectividade.','<div class="row">'+SV('l2',220)+'<div style="flex:1;min-width:220px"><p>b) Sim, c(v1, v2, v3, v4). De v4 até v1, não (nada chega em v1).</p><p>c) v2 é adjacente a v1 e a v4 (as setas v1→v2 e v4→v2 chegam em v2).</p><p>d) Sim: v2, v3, v4, v2.</p><p>e) <b>Conexo</b>: todo par tem caminho de ida ou de volta (mas não fortemente, pois ninguém chega em v1).</p></div></div>'),
+ ex('Lista oficial','<b>3.</b> Ordenado: F = {v1,v2,v2,v3}, T = {v2,v3,v4,v4}, W = {3,2,4,1}. a) tipo b) grafo c) adjacência d) graus e) caminhos f) ciclo g) conectividade h) ⟨k⟩ e F.','<p>a) Dirigido (ordenado) e ponderado (tem W).</p><div class="row">'+SV('l3',250)+LM('v1,v2,v3,v4','v1,v2,v3,v4','0,3,0,0;0,0,2,4;0,0,0,1;0,0,0,0')+'</div><p class="m">d) k1 = 0+1 = 1, k2 = 1+2 = 3, k3 = 1+1 = 2, k4 = 2+0 = 2<br>e) c(v1,v2)=1, c(v1,v2,v3)=2, c(v1,v2,v4)=2, c(v1,v2,v3,v4)=3, c(v2,v3)=1, c(v2,v4)=1, c(v2,v3,v4)=2, c(v3,v4)=1</p><p>f) Acíclico. g) Conexo. h) ⟨k⟩ = 8/4 = <b>2</b>; F = 10/4 = <b>2,5</b>.</p>'),
+ ex('Lista oficial','<b>4.</b> Incidência G (empresas × produtos) = '+LM('v1,v2,v3','a,b,c,d','0,1,1,0;0,0,1,1;1,1,0,1')+' a) grafo b) S = G·Gᵗ c) C = Gᵗ·G','<p>a) Setas de cada empresa para seus produtos: v1→b, v1→c, v2→c, v2→d, v3→a, v3→b, v3→d.</p><div class="row"><div>S = '+LM('v1,v2,v3','v1,v2,v3','2,1,1;1,2,1;1,1,3')+'</div><div>C = '+LM('a,b,c,d','a,b,c,d','1,1,0,1;1,2,1,1;0,1,2,1;1,1,1,2')+'</div></div><p>Grafo de S: triângulo v1–v2–v3 (cada par tem 1 produto em comum). Grafo de C: a–b, a–d, b–c, b–d, c–d.</p><p>Obs.: o gabarito em PDF mostra a diagonal de S como 2, 1, 1. Pela conta é 2, 2, 3 (nº de produtos de cada empresa).</p>'),
+ ex('Treino','<b>T1.</b> Não dirigido, N = {v1,…,v5}, L = {{v1,v2},{v1,v4},{v2,v3},{v2,v4},{v3,v5}}. Faça a matriz de adjacência, os graus, ⟨k⟩, D, um ciclo, a conectividade e o comprimento de um caminho de v1 a v5.','<div class="row">'+SV('g1',240)+LM('v1,v2,v3,v4,v5','v1,v2,v3,v4,v5','0,1,0,1,0;1,0,1,1,0;0,1,0,0,1;1,1,0,0,0;0,0,1,0,0')+'</div><p class="m">graus: v1=2, v2=3, v3=2, v4=2, v5=1 (soma 10 = 2·5 ✓)<br>⟨k⟩ = 10/5 = 2 · D = 2·5/(5·4) = 0,5 = 50%</p><p>Ciclo: c(v1, v2, v4, v1). Conexo. Caminho c(v1, v2, v3, v5): comprimento 3.</p>'),
+ ex('Treino','<b>T2.</b> Dirigido: F = {v1,v1,v2,v3,v4}, T = {v2,v3,v3,v1,v3}. Calcule k<sub>in</sub>, k<sub>out</sub>, k e ⟨k⟩. Tem ciclo? Classifique a conectividade.','<div class="row">'+SV('g2',240)+LM('v1,v2,v3,v4','v1,v2,v3,v4','0,1,1,0;0,0,1,0;1,0,0,0;0,0,1,0')+'</div><p class="m">v1: in 1, out 2 → k=3 · v2: in 1, out 1 → 2 · v3: in 3, out 1 → 4 · v4: in 0, out 1 → 1<br>⟨k⟩ = 10/4 = 2,5</p><p>Ciclos: c(v1, v3, v1) e c(v1, v2, v3, v1). <b>Conexo</b>, não fortemente: v4 alcança todos, mas ninguém alcança v4.</p>'),
+ ex('Treino','<b>T3.</b> Não dirigido ponderado: v1–v2 (3), v1–v3 (5), v2–v3 (2), v3–v4 (6). Calcule ⟨k⟩, D e F.','<div class="row">'+SV('g3',240)+'<p class="m">graus: 2, 2, 3, 1 → ⟨k⟩ = 8/4 = 2<br>D = 2·4/(4·3) = 8/12 ≈ 0,67 (67%)<br>F = (3+5+2+6)/4 = 16/4 = 4</p></div>'),
+ ex('Treino','<b>T4.</b> Dada a matriz de adjacência '+LM('v1,v2,v3,v4','v1,v2,v3,v4','0,1,0,0;0,0,1,1;1,0,0,0;0,0,0,0')+' o grafo é dirigido ou não? Desenhe, dê os graus, um ciclo e a conectividade.','<p>Não é simétrica (a12 = 1 mas a21 = 0), então é <b>dirigido</b>: v1→v2, v2→v3, v2→v4, v3→v1.</p>'+SV('g4',240)+'<p class="m">k1 = 1+1 = 2 · k2 = 1+2 = 3 · k3 = 1+1 = 2 · k4 = 1+0 = 1</p><p>Ciclo c(v1, v2, v3, v1). Conexo (v4 não tem saída, mas todos chegam nele).</p>'),
+ ex('Treino','<b>T5.</b> Classifique: a) v1→v2, v2→v3, v3→v1 b) v1→v2, v2→v3 c) v1→v2, v3→v2','<p>a) <b>Fortemente conexo</b> (ida e volta entre qualquer par).<br>b) <b>Conexo</b> (sempre há ida ou volta).<br>c) <b>Fracamente conexo</b> (v1 e v3 não se alcançam em nenhum sentido).</p>'),
+ ex('Treino','<b>T6.</b> Alunos u1, u2, u3 × disciplinas a, b, c: M = '+LM('u1,u2,u3','a,b,c','1,1,0;0,1,1;1,1,1')+' Calcule S = M·Mᵗ e C = Mᵗ·M e interprete S(u1,u3) e C(a,c).','<div class="row"><div>S = '+LM('u1,u2,u3','u1,u2,u3','2,1,2;1,2,2;2,2,3')+'</div><div>C = '+LM('a,b,c','a,b,c','2,2,1;2,3,2;1,2,2')+'</div></div><p>S(u1,u3) = 2: u1 e u3 cursam 2 disciplinas em comum (a e b). C(a,c) = 1: só 1 aluno (u3) cursa a e c juntas.</p>'),
+ ex('Treino','<b>T7.</b> Um grafo tem graus 2, 3, 3, 2. Dá para percorrer todas as arestas uma única vez? E Königsberg (3, 3, 3, 5)?','<p>Graus 2, 3, 3, 2: exatamente 2 ímpares → <b>sim</b>. Königsberg: 4 ímpares → <b>não</b>.</p>'),
+ ex('Treino','<b>T8.</b> Uma rede não dirigida tem 6 vértices e densidade 0,4. Quantas ligações ela tem?','<p class="m">0,4 = 2L/(6·5) → 2L = 12 → <b>L = 6</b></p>')
+];
+document.getElementById('exm').innerHTML='<div class="progress"><span id="prog"></span><div class="bar"><i id="progbar"></i></div></div>'+exm.join('');
+document.getElementById('exg').innerHTML=exg.join('');
+renderMx(document);
+document.querySelectorAll('svg.g[data-g]').forEach(drawGraph);
+
+/* ---------- abas ---------- */
+var tabs=document.querySelectorAll('nav.tabs button');
+function show(id){
+  tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===id?'true':'false')});
+  document.querySelectorAll('section[role=tabpanel]').forEach(function(s){s.hidden=s.id!==id});
+  try{localStorage.setItem('tab',id)}catch(e){}
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab);if(history.replaceState)history.replaceState(null,'','#'+b.dataset.tab);window.scrollTo({top:0})})});
+var start=location.hash.slice(1);
+if(!(start&&document.getElementById(start)&&document.querySelector('[data-tab="'+start+'"]'))){try{start=localStorage.getItem('tab')}catch(e){start=null}}
+if(start&&document.getElementById(start))show(start);
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(document.querySelector('[data-tab="'+h+'"]'))show(h)});
+
+/* ---------- exercícios feitos ---------- */
+var doneSet={};try{doneSet=JSON.parse(localStorage.getItem('feitos')||'{}')}catch(e){}
+var boxes=document.querySelectorAll('.done input');
+function upd(){var c=0;boxes.forEach(function(b){var on=!!doneSet[b.dataset.i];b.checked=on;b.closest('.ex').classList.toggle('is-done',on);if(on)c++});
+  document.getElementById('prog').textContent=c+' de '+boxes.length+' exercícios feitos';document.getElementById('progbar').style.width=(100*c/boxes.length)+'%'}
+boxes.forEach(function(b){b.addEventListener('change',function(){if(b.checked)doneSet[b.dataset.i]=1;else delete doneSet[b.dataset.i];try{localStorage.setItem('feitos',JSON.stringify(doneSet))}catch(e){}upd()})});
+upd();
+
+/* ---------- tema ---------- */
+var root=document.documentElement,tb=document.getElementById('theme');
+function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function label(){tb.querySelector('span').textContent=isDark()?'Tema claro':'Tema escuro'}
+try{var th=localStorage.getItem('tema');if(th)root.setAttribute('data-theme',th)}catch(e){}
+label();
+tb.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('tema',n)}catch(e){}label()});
+
+/* ---------- calculadora ---------- */
+var n=3,grid=document.getElementById('dgrid');
+var sample={2:[[3,-1],[-5,2]],3:[[2,1,3],[0,-1,4],[1,2,1]]};
+function build(k){n=k;grid.style.gridTemplateColumns='repeat('+k+',auto)';var h='';for(var i=0;i<k;i++)for(var j=0;j<k;j++)h+='<input id="c'+i+j+'" aria-label="linha '+(i+1)+' coluna '+(j+1)+'" value="'+sample[k][i][j]+'">';grid.innerHTML=h;document.getElementById('dout').textContent=''}
+document.getElementById('d2').onclick=function(){build(2)};document.getElementById('d3').onclick=function(){build(3)};
+var f=function(x){return (x<0?'('+x+')':''+x)};
+document.getElementById('dgo').onclick=function(){
+  var a=[];for(var i=0;i<n;i++){a.push([]);for(var j=0;j<n;j++){var v=parseFloat(document.getElementById('c'+i+j).value.replace(',','.').replace('−','-'));if(isNaN(v)){document.getElementById('dout').textContent='Preencha todas as casas com números.';return}a[i].push(v)}}
+  var o;
+  if(n===2){var p=a[0][0]*a[1][1],s=a[0][1]*a[1][0];o='principal: '+f(a[0][0])+'·'+f(a[1][1])+' = '+p+'\nsecundária: '+f(a[0][1])+'·'+f(a[1][0])+' = '+s+'\ndet = '+p+' − '+f(s)+' = '+(p-s)}
+  else{var d=[a[0][0]*a[1][1]*a[2][2],a[0][1]*a[1][2]*a[2][0],a[0][2]*a[1][0]*a[2][1]],e=[a[0][2]*a[1][1]*a[2][0],a[0][0]*a[1][2]*a[2][1],a[0][1]*a[1][0]*a[2][2]];var sd=d[0]+d[1]+d[2],se=e[0]+e[1]+e[2];
+    o='↘ '+d.join(' + ')+' = '+sd+'\n↗ '+e.join(' + ')+' = '+se+'\ndet = '+sd+' − '+f(se)+' = '+(sd-se)}
+  document.getElementById('dout').textContent=o.replace(/-/g,'−');
+};
+build(3);
+function parse(s){return s.split(';').map(function(r){return r.trim().split(/[\s,]+/).filter(Boolean).map(function(x){return parseFloat(x.replace('−','-'))})}).filter(function(r){return r.length})}
+document.getElementById('mgo').onclick=function(){
+  var A=parse(document.getElementById('ma').value),B=parse(document.getElementById('mb').value),out=document.getElementById('mout');
+  var bad=function(M){return !M.length||M.some(function(r){return r.length!==M[0].length||r.some(isNaN)})};
+  if(bad(A)||bad(B)){out.textContent='Confira: cada linha precisa ter a mesma quantidade de números.';return}
+  var m=A.length,k=A[0].length,p=B[0].length;
+  if(k!==B.length){out.textContent='Não dá para multiplicar: A é '+m+'×'+k+' e B é '+B.length+'×'+p+'.\nColunas de A ('+k+') ≠ linhas de B ('+B.length+').';return}
+  var C=[];for(var i=0;i<m;i++){C.push([]);for(var j=0;j<p;j++){var s=0;for(var t=0;t<k;t++)s+=A[i][t]*B[t][j];C[i].push(s)}}
+  out.textContent=('A '+m+'×'+k+' · B '+k+'×'+p+' = '+m+'×'+p+'\n\n'+C.map(function(r){return '[ '+r.map(function(x){return String(x).padStart(4)}).join(' ')+' ]'}).join('\n')).replace(/-/g,'−');
+};
+document.getElementById('mgo').click();
+})();
+</script>
+
+</body>
+</html>
